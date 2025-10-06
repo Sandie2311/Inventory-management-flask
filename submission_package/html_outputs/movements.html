@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Inventory Management System</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/products">Products</a>
+                <a href="/locations">Locations</a>
+                <a href="/movements">Movements</a>
+                <a href="/balance">Balance Report</a>
+            </nav>
+        </header>
+
+        <main>
+            
+                
+            
+
+            
+<h2>Product Movement Management</h2>
+
+<div class="form-section">
+    <h3>Record New Movement</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label for="from_location">From Location:</label>
+            <select id="from_location" name="from_location">
+                <option value="">-- Select Source Location --</option>
+                
+                <option value="L002">Store 1</option>
+                
+                <option value="L001">Warehouse 1</option>
+                
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="to_location">To Location:</label>
+            <select id="to_location" name="to_location">
+                <option value="">-- Select Destination Location --</option>
+                
+                <option value="L002">Store 1</option>
+                
+                <option value="L001">Warehouse 1</option>
+                
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="product_id">Product:</label>
+            <select id="product_id" name="product_id" required>
+                <option value="">-- Select Product --</option>
+                
+                <option value="P001">Widget A</option>
+                
+                <option value="P002">Widget B</option>
+                
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="qty">Quantity:</label>
+            <input type="number" id="qty" name="qty" min="1" required>
+        </div>
+        <button type="submit">Record Movement</button>
+    </form>
+</div>
+
+<div class="table-section">
+    <h3>Movement History</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Movement ID</th>
+                <th>Timestamp</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>830b439d-4fbe-4326-a7d5-12472fda45c7</td>
+                <td>2025-10-06T09:52</td>
+                <td>Warehouse 1</td>
+                <td>Store 1</td>
+                <td>Widget A</td>
+                <td>10</td>
+                <td>
+                    <a href="/movements/delete/830b439d-4fbe-4326-a7d5-12472fda45c7" 
+                       onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            
+            <tr>
+                <td>1c856d0f-7414-4db4-8b48-807fe044371c</td>
+                <td>2025-10-06T09:50</td>
+                <td>Warehouse 1</td>
+                <td>Store 1</td>
+                <td>Widget A</td>
+                <td>10</td>
+                <td>
+                    <a href="/movements/delete/1c856d0f-7414-4db4-8b48-807fe044371c" 
+                       onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+</div>
+
+        </main>
+    </div>
+</body>
+</html>

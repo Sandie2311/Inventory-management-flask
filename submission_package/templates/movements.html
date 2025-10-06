@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Product Movement Management</h2>
+
+<div class="form-section">
+    <h3>Record New Movement</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label for="from_location">From Location:</label>
+            <select id="from_location" name="from_location">
+                <option value="">-- Select Source Location --</option>
+                {% for location in locations %}
+                <option value="{{ location.location_id }}">{{ location.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="to_location">To Location:</label>
+            <select id="to_location" name="to_location">
+                <option value="">-- Select Destination Location --</option>
+                {% for location in locations %}
+                <option value="{{ location.location_id }}">{{ location.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="product_id">Product:</label>
+            <select id="product_id" name="product_id" required>
+                <option value="">-- Select Product --</option>
+                {% for product in products %}
+                <option value="{{ product.product_id }}">{{ product.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="qty">Quantity:</label>
+            <input type="number" id="qty" name="qty" min="1" required>
+        </div>
+        <button type="submit">Record Movement</button>
+    </form>
+</div>
+
+<div class="table-section">
+    <h3>Movement History</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Movement ID</th>
+                <th>Timestamp</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movement in movements %}
+            <tr>
+                <td>{{ movement.movement_id }}</td>
+                <td>{{ movement.timestamp[:16] }}</td>
+                <td>{{ movement.from_location_name or '-' }}</td>
+                <td>{{ movement.to_location_name or '-' }}</td>
+                <td>{{ movement.product_name }}</td>
+                <td>{{ movement.qty }}</td>
+                <td>
+                    <a href="{{ url_for('delete_movement', movement_id=movement.movement_id) }}" 
+                       onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
